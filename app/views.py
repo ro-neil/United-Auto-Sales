@@ -6,7 +6,7 @@ This file creates your application.
 """
 
 from app import app, db, login_manager
-from flask import render_template, request, redirect, url_for, flash, g, _request_ctx_stack
+from flask import render_template, request, redirect, url_for, flash, g
 from flask_login import login_user, logout_user, current_user, login_required
 from app.forms import *
 from app.models import *
@@ -43,7 +43,7 @@ def requires_auth(f):
     elif len(parts) == 1:
       return jsonify({'code': 'invalid_header', 'description': 'Token not found'}), 401
     elif len(parts) > 2:
-      return jsonify({'code': 'invalid_header', 'description': 'Authorization header must be Bearer + \s + token'}), 401
+        return jsonify({'code': 'invalid_header', 'description': 'Authorization header must be Bearer + \\s + token'}), 401
 
     token = parts[1]
     try:
@@ -124,7 +124,7 @@ def login():
             payload = {
                 "sub": "352741018090",
                 "name": username,
-                "issue": currentDate()
+                "issue": currentDate().strftime("%Y-%m-%d, %H:%M:%S")
             }
             encoded_jwt = jwt.encode(payload, app.config['SECRET_KEY'], algorithm='HS256')
             response = jsonify({"message": "Login Successful", 'token':encoded_jwt, 'user_id':user.id}) # Hash user_id before sending
@@ -394,7 +394,7 @@ def get_user_image(filename):
 ###
 
 def currentDate():
-    return datetime.now().strftime("%Y-%m-%d, %H:%M:%S")
+    return datetime.now()
 
 def obj_to_dict(obj):
     '''Converts an sqlalchemy database object to a dictionary format'''

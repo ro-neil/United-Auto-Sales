@@ -1,11 +1,13 @@
 import os
 
+basedir = os.path.abspath(os.path.dirname(__file__))
+
 class Config(object):
     """Base Config Object"""
     DEBUG = False
-    SECRET_KEY = os.environ.get('SECRET_KEY')
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL')
-    SQLALCHEMY_TRACK_MODIFICATIONS = False # This is just here to suppress a warning from SQLAlchemy as it will soon be removed
+    SECRET_KEY = os.environ.get('SECRET_KEY', 'Ahnf8_InND$yujE63-1')
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL', "sqlite:///app.db")
+    SQLALCHEMY_TRACK_MODIFICATIONS = False # This avoids Flask-SQLAlchemy’s unnecessary event-tracking overhead.
     CARS_FOLDER = './uploads/cars'
     USERS_FOLDER = './uploads/users'
 

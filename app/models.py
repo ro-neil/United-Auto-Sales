@@ -1,6 +1,5 @@
 from . import db
 from werkzeug.security import generate_password_hash
-from flask_login._compat import unicode
 
 
 class User(db.Model):
@@ -40,10 +39,7 @@ class User(db.Model):
         return False
 
     def get_id(self):
-        try:
-            return unicode(self.id)  # python 2 support
-        except NameError:
-            return str(self.id)  # python 3 support
+        return str(self.id)
 
     def __repr__(self):
         return '<User %r>' % (self.username)
@@ -78,10 +74,7 @@ class Car(db.Model):
         self.price = price
 
     def get_id(self):
-        try:
-            return unicode(self.id)  # python 2 support
-        except NameError:
-            return str(self.id)  # python 3 support
+        return str(self.id)
 
     def __repr__(self):
         return '<Car %r %r>' % (self.make, self.model)
@@ -99,10 +92,7 @@ class Favourite(db.Model):
         self.user_id = user_id
 
     def get_id(self):
-        try:
-            return unicode((self.car_id, self.user_id))  # python 2 support
-        except NameError:
-            return str((self.car_id, self.user_id))  # python 3 support
+        return str((self.car_id, self.user_id))
 
     def __repr__(self):
         return '<Favourite %r %r>' % (self.user_id, self.car_id)
